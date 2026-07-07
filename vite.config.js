@@ -16,5 +16,10 @@ export default defineConfig({
         changeOrigin: true
       }
     }
+  },
+  preview: {
+    allowedHosts: [
+      'farmer-crop-advisory-system-frontend.onrender.com'
+    ]
   }
 });
