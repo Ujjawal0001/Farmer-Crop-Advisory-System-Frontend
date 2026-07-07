@@ -224,7 +224,7 @@ const AdminUsers = () => {
       {/* ==================== REPORTS MODAL ==================== */}
       {selectedUser && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-white dark:bg-slate-800 rounded-3xl max-w-4xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl border border-slate-100 dark:border-slate-700">
+          <div className="bg-white dark:bg-slate-800  max-w-4xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl border border-slate-100 dark:border-slate-700">
             {/* Modal Header */}
             <div className="flex items-center justify-between px-6 py-5 border-b border-slate-100 dark:border-slate-700">
               <div>
@@ -282,7 +282,7 @@ const AdminUsers = () => {
                   {activeTab === "soil" && (
                     <div className="space-y-4">
                       {reports.soils && reports.soils.length > 0 ? (
-                        <div className="overflow-x-auto rounded-2xl border border-slate-150 dark:border-slate-700 shadow-sm">
+                        <div className="overflow-x-auto border border-slate-150 dark:border-slate-700 shadow-sm">
                           <table className="w-full text-left border-collapse text-sm">
                             <thead>
                               <tr className="bg-slate-50 dark:bg-slate-800/80 text-slate-400 border-b border-slate-100 dark:border-slate-700 font-semibold">

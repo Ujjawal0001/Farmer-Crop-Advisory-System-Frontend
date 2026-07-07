@@ -180,7 +180,7 @@ const Register = () => {
                 Full Name
               </label>
               <div className="relative mt-1.5">
-                <FiUser className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
+                <div className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
                 <input
                   type="text"
                   id="name"
@@ -200,7 +200,7 @@ const Register = () => {
                 Email Address
               </label>
               <div className="relative mt-1.5">
-                <FiMail className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
+                <div className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
                 <input
                   type="email"
                   id="email"
@@ -220,7 +220,7 @@ const Register = () => {
                 Password
               </label>
               <div className="relative mt-1.5">
-                <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
+                <div className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   id="password"
@@ -248,7 +248,7 @@ const Register = () => {
                 Confirm Password
               </label>
               <div className="relative mt-1.5">
-                <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
+                <div className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
                 <input
                   type={showConfirmPassword ? 'text' : 'password'}
                   id="confirmPassword"
