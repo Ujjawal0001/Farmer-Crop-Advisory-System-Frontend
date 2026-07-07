@@ -219,7 +219,7 @@ const Dashboard = () => {
                     </p>
                     <p className="text-sm text-gray-500 dark:text-gray-400">
                       Score: {rec.crops && rec.crops[0]?.score
-                        ? `${(rec.crops[0].score * 100).toFixed(0)}%`
+                        ? `${(rec.crops[0].score ).toFixed(0)}%`
                         : rec.crops && rec.crops[0]?.suitability
                         ? `${rec.crops[0].suitability}%`
                         : 'N/A'}
