@@ -1,12 +1,80 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { FiGrid, FiUsers, FiDatabase, FiLayers } from "react-icons/fi";
+import { getAdminStats } from "../services/adminService";
+import Loader from "../components/Loader";
+import { useToast } from "../hooks/useToast";
 
 const AdminDashboard = () => {
-  const stats = [
-    { label: "Active Farmers", value: "342", change: "+12.4%", icon: FiUsers, color: "bg-emerald-500" },
-    { label: "Total Soil Analyses", value: "1,208", change: "+8.2%", icon: FiLayers, color: "bg-indigo-500" },
-    { label: "Supported Crop Varieties", value: "17", change: "Stable", icon: FiDatabase, color: "bg-amber-500" },
-    { label: "System API Health", value: "99.8%", change: "Healthy", icon: FiGrid, color: "bg-sky-500" },
+  const toast = useToast();
+  const [loading, setLoading] = useState(true);
+  const [stats, setStats] = useState({
+    totalFarmers: 0,
+    activeFarmers: 0,
+    totalSoils: 0,
+    totalCrops: 0,
+    recentFarmers: []
+  });
+
+  useEffect(() => {
+    fetchStats();
+  }, []);
+
+  const fetchStats = async () => {
+    try {
+      const response = await getAdminStats();
+      if (response.success) {
+        setStats(response.data);
+      }
+    } catch (error) {
+      toast.error(error.response?.data?.message || "Failed to load dashboard metrics");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const formatDate = (dateStr) => {
+    if (!dateStr) return "N/A";
+    const date = new Date(dateStr);
+    return date.toLocaleDateString("en-US", {
+      month: "long",
+      day: "numeric",
+      year: "numeric"
+    });
+  };
+
+  if (loading) return <Loader />;
+
+  const metricCards = [
+    {
+      label: "Active Farmers",
+      value: `${stats.activeFarmers}/${stats.totalFarmers}`,
+      change: stats.totalFarmers > 0 
+        ? `${Math.round((stats.activeFarmers / stats.totalFarmers) * 100)}% Active`
+        : "0% Active",
+      icon: FiUsers,
+      color: "bg-emerald-500"
+    },
+    {
+      label: "Total Soil Analyses",
+      value: stats.totalSoils.toLocaleString(),
+      change: "Database-realized",
+      icon: FiLayers,
+      color: "bg-indigo-500"
+    },
+    {
+      label: "Supported Crop Varieties",
+      value: stats.totalCrops.toString(),
+      change: "Rules Loaded",
+      icon: FiDatabase,
+      color: "bg-amber-500"
+    },
+    {
+      label: "System API Health",
+      value: "99.8%",
+      change: "Healthy",
+      icon: FiGrid,
+      color: "bg-sky-500"
+    }
   ];
 
   return (
@@ -23,7 +91,7 @@ const AdminDashboard = () => {
 
       {/* Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {stats.map((stat, i) => (
+        {metricCards.map((stat, i) => (
           <div
             key={i}
             className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700/60 shadow-sm flex items-center justify-between"
@@ -37,7 +105,7 @@ const AdminDashboard = () => {
               </p>
               <span
                 className={`text-xs font-semibold px-2 py-0.5 rounded-full ${
-                  stat.change.startsWith("+")
+                  stat.label === "Active Farmers"
                     ? "bg-green-500/10 text-green-600 dark:text-green-400"
                     : "bg-slate-500/10 text-slate-500 dark:text-slate-400"
                 }`}
@@ -52,7 +120,7 @@ const AdminDashboard = () => {
         ))}
       </div>
 
-      {/* Activity Table Placeholder */}
+      {/* Activity Table */}
       <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700/60 shadow-sm p-6">
         <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-4">
           Recent Registrations
@@ -69,19 +137,23 @@ const AdminDashboard = () => {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-700/50">
-              {[
-                { name: "Rajesh Patel", email: "rajesh@farms.com", region: "Gujarat", size: "12 Acres", date: "June 28, 2026" },
-                { name: "Srinivas Rao", email: "srinivas@fields.org", region: "Andhra Pradesh", size: "8 Acres", date: "June 27, 2026" },
-                { name: "Gurpreet Singh", email: "gurpreet@agro.net", region: "Punjab", size: "24 Acres", date: "June 25, 2026" },
-              ].map((row, idx) => (
-                <tr key={idx} className="text-slate-700 dark:text-slate-300">
-                  <td className="py-3 font-medium">{row.name}</td>
-                  <td className="py-3 text-slate-400">{row.email}</td>
-                  <td className="py-3">{row.region}</td>
-                  <td className="py-3">{row.size}</td>
-                  <td className="py-3 text-right text-slate-400">{row.date}</td>
+              {stats.recentFarmers.length === 0 ? (
+                <tr>
+                  <td colSpan="5" className="text-center py-6 text-slate-400">
+                    No farmers registered yet.
+                  </td>
                 </tr>
-              ))}
+              ) : (
+                stats.recentFarmers.map((row) => (
+                  <tr key={row._id} className="text-slate-700 dark:text-slate-300">
+                    <td className="py-3 font-medium">{row.name}</td>
+                    <td className="py-3 text-slate-400">{row.email}</td>
+                    <td className="py-3">{row.location || "N/A"}</td>
+                    <td className="py-3">{row.farmSize || "N/A"}</td>
+                    <td className="py-3 text-right text-slate-400">{formatDate(row.createdAt)}</td>
+                  </tr>
+                ))
+              )}
             </tbody>
           </table>
         </div>
