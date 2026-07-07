@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "node ./node_modules/vite/bin/vite.js --configLoader native",
     "build": "node ./node_modules/vite/bin/vite.js build --configLoader native",
-    "preview": "node ./node_modules/vite/bin/vite.js preview --configLoader native"
+    "preview": "node ./node_modules/vite/bin/vite.js preview --configLoader native",
+    "start": "node ./node_modules/vite/bin/vite.js preview --host 0.0.0.0 --port $PORT"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.1",
