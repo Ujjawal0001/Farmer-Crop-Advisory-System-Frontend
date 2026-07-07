@@ -1,26 +1,19 @@
-// ============================================
-// api.js - Axios instance configuration
-// Farmer Crop Advisory System
-// ============================================
-import axios from 'axios';
+import axios from "axios";
 
 const API = axios.create({
-  baseURL: 'http://localhost:5000/api',
+  baseURL: "https://farmer-crop-advisory-system-backend.onrender.com/api",
   timeout: 10000,
 });
 
-// Request interceptor to attach JWT token
 API.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem('token');
+    const token = localStorage.getItem("token");
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
     return config;
   },
-  (error) => {
-    return Promise.reject(error);
-  }
+  (error) => Promise.reject(error)
 );
 
 export default API;
